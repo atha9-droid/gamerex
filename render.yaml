@@ -1,0 +1,51 @@
+services:
+  - type: web
+    name: zanfest-api
+    runtime: node
+    plan: starter
+    region: singapore
+    buildCommand: npm ci && npm run build
+    startCommand: node server.ts
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
+      - key: ADMIN_PASSCODE
+        sync: false
+      - key: AMAZON_CATALOG_API_KEY
+        sync: false
+      - key: AMAZON_CATALOG_API_SECRET
+        sync: false
+      - key: FLIPKART_PARTNER_API_ID
+        sync: false
+      - key: FLIPKART_PARTNER_API_TOKEN
+        sync: false
+
+  - type: worker
+    name: zanfest-price-sync-worker
+    runtime: node
+    plan: starter
+    region: singapore
+    buildCommand: npm ci
+    startCommand: node server/jobs/syncWorker.ts
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: AMAZON_CATALOG_API_KEY
+        sync: false
+      - key: AMAZON_CATALOG_API_SECRET
+        sync: false
+      - key: FLIPKART_PARTNER_API_ID
+        sync: false
+      - key: FLIPKART_PARTNER_API_TOKEN
+        sync: false
